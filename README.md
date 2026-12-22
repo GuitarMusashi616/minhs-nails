@@ -4,7 +4,7 @@
 
 **Live site: https://guitarmusashi616.github.io/minhs-nails/**
 
-Design each fingernail, see the estimated cost and time, and book an appointment. Minh adds new designs from photos in the [studio](https://guitarmusashi616.github.io/minhs-nails/studio.html).
+Design each fingernail on a realistic hand, pick a time, and book. Price and duration appear only at checkout. Minh adds new designs from photos in the [studio](https://guitarmusashi616.github.io/minhs-nails/studio.html).
 
 > The site is in test mode. Payments are simulated, and bookings are saved only in the visitor's own browser. Minh is not notified and visitors cannot see each other's bookings. See [Going live](#going-live).
 
@@ -21,7 +21,7 @@ GitHub Pages serves the `main` branch, so every push to `main` updates the site.
 
 ## Change prices and hours
 
-Edit [`js/config.js`](js/config.js): base price, lengths, finishes, deposit, opening hours, closed dates and notice period. The price and minutes for each illustrated design are in `DESIGNS` in [`js/nails.js`](js/nails.js). **All current prices, times and hours are placeholders.**
+Edit [`js/config.js`](js/config.js): base price, lengths, finishes, deposit, opening hours, closed dates and notice period. The price and minutes for each built-in design are in `DESIGNS` in [`js/nails.js`](js/nails.js). **All current prices, times and hours are placeholders.**
 
 ## Add designs from photos
 
@@ -32,7 +32,17 @@ Edit [`js/config.js`](js/config.js): base price, lengths, finishes, deposit, ope
 
 To make the token: GitHub > Settings > Developer settings > Fine-grained tokens. Allow only this repository, with **Contents: Read and write**. Treat it like a password. The site never stores it.
 
-The nine starting sets are illustrated samples, tagged "Sample idea". Remove them in the studio once real photos are up.
+The nine starting sets are computer-rendered samples, not photos of Minh's work, tagged "Sample idea". Remove them in the studio once real photos are up.
+
+## How the nails are drawn
+
+[`js/render.js`](js/render.js) shades every nail pixel by pixel: curvature, a softbox reflection for gel, satin falloff for matte, separate flakes for glitter, and banded reflections for chrome. The hand is a 3D render made by [`tools/render-hands.mjs`](tools/render-hands.mjs), so no real person's hand is shown.
+
+These openly licensed photos were studied as lighting and material references. None of them is included in the site.
+
+- [Matte](https://commons.wikimedia.org/wiki/File:Matte_nail_polish.jpg), [chrome](https://commons.wikimedia.org/wiki/File:Ozotic_nail_polish.jpg), [glitter](https://commons.wikimedia.org/wiki/File:Glitter_nail_polish.jpg) and [stamped](https://www.flickr.com/photos/52215361@N02/5959834514) polish by Lelê Breveglieri, CC BY
+- [Flames](https://www.flickr.com/photos/9333675@N05/10637448944) by steve66oh, CC BY
+- [Glossy gel](https://commons.wikimedia.org/wiki/File:Biab_nagels.jpg), [painted flowers](https://commons.wikimedia.org/wiki/File:Polished_purple_nails_with_nail_art_on.jpg) and [French with glitter](https://commons.wikimedia.org/wiki/File:French_Manicure_with_Glitter_nail_art_on_ring_finger.jpg), Wikimedia Commons, CC BY-SA 4.0
 
 ## Going live
 

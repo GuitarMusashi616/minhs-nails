@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nails by Minh | Custom nail appointments</title>
-<meta name="description" content="Design each nail, see the estimated cost and time, and book an appointment with Minh.">
+<meta name="description" content="Design each nail and book an appointment with Minh.">
 <meta property="og:title" content="Nails by Minh">
-<meta property="og:description" content="Design each nail, see the estimate, and book your appointment.">
+<meta property="og:description" content="Design each nail and book your appointment.">
 <meta name="theme-color" content="#F9BCCB">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@
   <section class="hero" id="home">
     <div class="hero-copy">
       <h1>Ten nails.<br><i>Ten little canvases.</i></h1>
-      <p>Pick a design and color for every finger, see what it costs and how long it takes, then book your time with Minh.</p>
+      <p>Pick a design and color for every finger, see it on a hand like yours, then book your time with Minh.</p>
       <div class="row"><a class="btn" href="#designer">Design your set</a><a class="btn line" href="#designs">Browse designs</a></div>
     </div>
     <div class="hero-hand" id="heroHand"></div>
@@ -45,8 +45,8 @@
       <div class="designer">
         <div class="stage">
           <div class="stagebar" id="selectbar"></div>
-          <div class="hands" id="hands"></div>
-          <div class="estimate" id="estimate" aria-live="polite"></div>
+          <div class="view"><div class="hands" id="hands"></div><div class="closeup" id="closeup" aria-hidden="true"></div></div>
+          <div class="next"><a class="btn wide" href="#book">Pick a time</a></div>
         </div>
         <div class="controls" id="controls"></div>
       </div>
@@ -54,21 +54,30 @@
   </section>
 
   <section class="wrap" id="book">
-    <div class="head"><h2>Book your time</h2><p id="bookIntro"></p></div>
-    <div class="booking" id="booking">
-      <div><div class="cal" id="calendar"></div></div>
-      <div class="times" id="times"></div>
-      <form id="form" novalidate>
-        <h3>Your details</h3>
-        <label>Name<input name="name" autocomplete="name" required maxlength="80"></label>
-        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
-        <label>Phone<input name="phone" type="tel" autocomplete="tel" required maxlength="30"></label>
-        <label>Notes for Minh (optional)<textarea name="notes" rows="3" maxlength="600" placeholder="Allergies, inspiration, nail concerns"></textarea></label>
-        <div id="payment"></div>
-        <div id="summary" class="summary"></div>
-        <p class="error" id="formError" role="alert"></p>
-        <button class="btn wide" id="submit"></button>
-      </form>
+    <div class="head"><h2>Book your time</h2><p>These are the times that work for the set you designed.</p></div>
+    <div class="booking">
+      <div class="cal" id="calendar"></div>
+      <div><div class="times" id="times"></div>
+        <div class="go"><p id="chosen" aria-live="polite"></p><button type="button" class="btn wide" id="toCheckout" data-act="checkout" disabled>Continue to checkout</button></div></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="checkout" hidden>
+    <div id="pay">
+      <div class="head"><h2 id="checkoutTitle" tabindex="-1">Checkout</h2><p><a href="#designer">Change design</a> or <a href="#book">change time</a></p></div>
+      <div class="checkout">
+        <form id="form" novalidate>
+          <h3>Your details</h3>
+          <label>Name<input name="name" autocomplete="name" required maxlength="80"></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" required maxlength="30"></label>
+          <label>Notes for Minh (optional)<textarea name="notes" rows="3" maxlength="600" placeholder="Allergies, inspiration, nail concerns"></textarea></label>
+          <div id="payment"></div>
+          <p class="error" id="formError" role="alert"></p>
+          <button class="btn wide" id="submit"></button>
+        </form>
+        <aside class="order" id="order" aria-label="Your appointment"></aside>
+      </div>
     </div>
     <div id="done" class="done" tabindex="-1" hidden></div>
   </section>

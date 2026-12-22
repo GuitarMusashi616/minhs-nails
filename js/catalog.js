@@ -31,6 +31,12 @@ export async function loadCatalog() {
   for (const d of all) (d.swatches || []).forEach((src, i) => photoSwatches.set(`photo:${d.id}:${i}`, {
     name: d.swatches.length > 1 ? `${d.name} ${i + 1}` : d.name, src, price: d.price ?? 6, minutes: d.minutes ?? 8, photo: true,
   }));
+  // Nails are drawn on canvas, so photo swatches must be loaded before the first render.
+  await Promise.all([...photoSwatches.values()].map(async (p) => {
+    const img = new Image();
+    img.src = p.src;
+    try { await img.decode(); p.img = img; } catch { console.warn(`Could not load ${p.name}`); }
+  }));
   return all;
 }
 

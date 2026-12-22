@@ -36,8 +36,7 @@ const setDesign = (set) => ({ ...design, shape: set.shape, length: set.length, n
 function drawHero() {
   const picks = catalog.slice(0, 6);
   if (!picks.length) return;
-  $('heroHand').innerHTML = handSvg({ ...setDesign(picks[hero]), skin: 2 }, 1, new Set())
-    .replaceAll('role="button" tabindex="0"', '').replace('role="group"', 'role="img"').replace('Right hand', `Hand wearing the ${esc(picks[hero].name)} set`);
+  $('heroHand').innerHTML = handSvg({ ...setDesign(picks[hero]), skin: 2 }, 1, new Set(), { sharp: 2, still: true, label: `Hand wearing the ${picks[hero].name} set` });
   paint($('heroSets'), picks.map((s, i) => btn('', 'hero', i, i === hero, esc(s.name))).join(''));
 }
 
@@ -47,13 +46,12 @@ function drawCatalog() {
   paint($('themes'), themes.map((t) => btn('chip', 'theme', t, t === theme, esc(t))).join(''));
   const tints = ['#FDEDF1', '#E4EEF8', '#FBF0C9', '#E6EFD9', '#ECE4F6'];
   paint($('sets'), catalog.filter((s) => theme === 'All' || s.theme === theme).map((s) => {
-    const e = estimate({ ...setDesign(s), removal: false });
     const art = s.photo ? `<img src="${esc(s.photo)}" alt="${esc(s.name)} nails by Minh" loading="lazy">`
-      : nailsFor(s).slice(0, 5).map((n) => nailSvg(n, s.shape, s.length)).join('');
+      : handSvg({ ...setDesign(s), skin: catalog.indexOf(s) % SKINS.length }, 1, new Set(), { box: [82, 96, 300, 199], still: true, label: `Hand wearing the ${s.name} set` });
     const tag = s.draft ? 'Draft, only on this device' : s.sample ? 'Sample idea' : '';
     return `<article class="set"><div class="set-art" style="--bg:${tints[catalog.indexOf(s) % 5]}">${art}${tag && `<span class="tag">${tag}</span>`}</div>
       <h3>${esc(s.name)}</h3><p>${esc(s.description)}</p>
-      <div class="set-foot"><span>About ${money(e.price)}, ${duration(e.minutes)}</span><button type="button" class="btn line small" data-act="use" data-v="${esc(s.id)}" aria-label="Customize ${esc(s.name)}">Customize</button></div></article>`;
+      <div class="set-foot"><button type="button" class="btn line small" data-act="use" data-v="${esc(s.id)}" aria-label="Customize ${esc(s.name)}">Customize</button></div></article>`;
   }).join('') || '<p>No designs here yet.</p>');
 }
 
@@ -75,28 +73,22 @@ function drawDesigner() {
     `<label><input type="checkbox" data-act="several" data-k="several" ${several ? 'checked' : ''}> Pick several</label>`);
   paint($('hands'), [0, 1].map((h) => handSvg(design, h, selected).replace('class="hand"', `class="hand ${h === side ? '' : 'off'}"`)).join(''));
 
-  const tile = (key) => { const d = designInfo(key); return btn('tile', 'design', key, first.design === key, `${nailSvg({ ...first, tint: null, gem: false, b: first.a === first.b ? contrast(first.a) : first.b, design: key }, design.shape, 'short')}<span>${esc(d.name)}</span><small>${d.price ? `+${money(d.price)}` : 'Included'}</small>`); };
+  $('closeup').innerHTML = nailSvg(first, design.shape, design.length, Math.min(...selected) % 5, 2.4) + '<span>Close-up</span>';
+
+  const tile = (key) => { const d = designInfo(key); return btn('tile', 'design', key, first.design === key, `${nailSvg({ ...first, tint: null, gem: false, b: first.a === first.b ? contrast(first.a) : first.b, design: key }, design.shape, 'short')}<span>${esc(d.name)}</span>`); };
   const colors = (field, title) => `<fieldset class="group"><legend>${title}</legend><div class="sws">${POLISHES.map((p) => btn('sw', field, p.value, first[field]?.toUpperCase() === p.value.toUpperCase(), '', `style="background:${p.value}" title="${p.name}" aria-label="${p.name}"`)).join('')}</div>
     <div class="custom"><label class="check"><input type="color" data-act="${field}" data-k="${field}:custom" value="${first[field] || '#EE86A2'}"> Mix your own</label>${field === 'tint' && first.tint ? '<button type="button" class="link" data-act="tint" data-v="">Use original colors</button>' : ''}</div></fieldset>`;
 
   paint($('controls'), `
     <fieldset class="group"><legend>Shape</legend><div class="opts">${Object.entries(SHAPES).map(([k, n]) => btn('chip', 'shape', k, design.shape === k, n)).join('')}</div></fieldset>
-    <fieldset class="group"><legend>Length</legend><div class="opts">${Object.entries(config.lengths).map(([k, l]) => btn('chip', 'length', k, design.length === k, `${l.name}${l.price ? ` +${money(l.price)}` : ''}`)).join('')}</div></fieldset>
+    <fieldset class="group"><legend>Length</legend><div class="opts">${Object.entries(config.lengths).map(([k, l]) => btn('chip', 'length', k, design.length === k, `${l.name}`)).join('')}</div></fieldset>
     ${photoSwatches.size ? `<fieldset class="group"><legend>From Minh’s photos</legend><div class="tiles">${[...photoSwatches.keys()].map(tile).join('')}</div></fieldset>` : ''}
-    <fieldset class="group"><legend>Design <small>for ${selectionName()}, priced per nail</small></legend><div class="tiles">${Object.keys(DESIGNS).map(tile).join('')}</div></fieldset>
+    <fieldset class="group"><legend>Design <small>for ${selectionName()}</small></legend><div class="tiles">${Object.keys(DESIGNS).map(tile).join('')}</div></fieldset>
     ${photo ? colors('tint', 'Recolor this design') : colors('a', 'Base color') + (DESIGNS[first.design]?.two ? colors('b', 'Art color') : '')}
-    <fieldset class="group"><legend>Finish</legend><div class="opts">${Object.entries(config.finishes).map(([k, f]) => btn('chip', 'finish', k, first.finish === k, `${f.name}${f.price ? ` +${money(f.price)}` : ''}`)).join('')}${btn('chip', 'gem', 'gem', first.gem, `${config.gem.name} +${money(config.gem.price)}`)}</div></fieldset>
+    <fieldset class="group"><legend>Finish</legend><div class="opts">${Object.entries(config.finishes).map(([k, f]) => btn('chip', 'finish', k, first.finish === k, `${f.name}`)).join('')}${btn('chip', 'gem', 'gem', first.gem, config.gem.name)}</div></fieldset>
     <div class="two"><fieldset class="group"><legend>Preview skin tone</legend><div class="opts">${SKINS.map(([n, c], i) => btn('skin', 'skin', i, design.skin === i, '', `style="background:${c}" aria-label="${n}" title="${n}"`)).join('')}</div></fieldset>
-    <fieldset class="group"><legend>Wearing a set now?</legend><label class="check"><input type="checkbox" data-act="removal" data-k="removal" ${design.removal ? 'checked' : ''}> Remove it first, +${money(config.removal.price)}</label></fieldset></div>
+    <fieldset class="group"><legend>Wearing a set now?</legend><label class="check"><input type="checkbox" data-act="removal" data-k="removal" ${design.removal ? 'checked' : ''}> Yes, remove it first</label></fieldset></div>
     <div><button type="button" class="link" data-act="reset">Start over</button></div>`);
-  drawEstimate();
-}
-
-function drawEstimate() {
-  const e = estimate(design);
-  const open = $('estimate').querySelector('details')?.open;
-  $('estimate').innerHTML = `<div class="est-main"><div><span>Estimated cost</span><b>${money(e.price)}</b></div><div><span>Time needed</span><b>${duration(e.minutes)}</b></div><a class="btn" href="#book">Pick a time</a></div>
-    <details ${open ? 'open' : ''}><summary>See what’s included</summary><table>${e.lines.map((l) => `<tr><td>${esc(l.label)}</td><td>${money(l.price)}</td><td>${duration(l.minutes)}</td></tr>`).join('')}</table><small>Time is rounded up to the next 15 minutes. Minh confirms the final price at your appointment.</small></details>`;
 }
 
 const contrast = (c) => (parseInt(c.slice(1, 3), 16) + parseInt(c.slice(3, 5), 16) + parseInt(c.slice(5, 7), 16) > 600 ? '#B80F33' : '#FFFFFF');
@@ -108,8 +100,7 @@ function changed() {
 }
 
 function drawBooking() {
-  const { minutes, price, deposit } = estimate(design);
-  $('bookIntro').textContent = `Your set needs ${duration(minutes)}. Only times with enough room are shown.`;
+  const { minutes } = estimate(design);
   const today = new Date();
   const thisMonth = new Date(today.getFullYear(), today.getMonth(), 1);
   const last = new Date(today.getFullYear(), today.getMonth(), today.getDate() + config.bookAheadDays);
@@ -129,10 +120,35 @@ function drawBooking() {
   paint($('times'), date
     ? `<h3>${longDate(date)}</h3>${lost ? '<p>Your earlier time no longer fits this set. Pick another.</p>' : ''}${slots.length ? `<div class="slots">${slots.map((s) => btn('slot', 'slot', s, s === start, clock(s))).join('')}</div>` : '<p>Nothing long enough is open this day. Try another date.</p>'}`
     : '<h3>Start time</h3><p>Pick a date to see open times.</p>');
-  $('summary').innerHTML = start !== null
-    ? `<b>${longDate(date)}, ${clock(start)} to ${clock(start + minutes)}</b><br>Estimated total ${money(price)}. Deposit today ${money(deposit)}, the rest at your appointment.`
-    : `Estimated total ${money(price)}, with a ${money(deposit)} deposit to hold your time.`;
-  if (!working) $('submit').textContent = `Pay ${money(deposit)} test deposit and book`;
+  $('chosen').textContent = start === null ? '' : `${longDate(date)} at ${clock(start)}`;
+  $('toCheckout').disabled = start === null;
+}
+
+// Checkout is the only place customers see price and duration.
+function drawCheckout() {
+  const e = estimate(design);
+  $('order').innerHTML = `<div class="order-hands">${[0, 1].map((h) => handSvg(design, h, new Set(), { box: [-45, 60, 415, 400], still: true })).join('')}</div>
+    <div class="order-when"><h3>${longDate(date)}</h3><p>${clock(start)} to ${clock(start + e.minutes)}, about ${duration(e.minutes)}</p></div>
+    <table>${e.lines.map((l) => `<tr><td>${esc(l.label)}</td><td>${money(l.price)}</td></tr>`).join('')}
+      <tr class="total"><th scope="row">Estimated total</th><td>${money(e.price)}</td></tr>
+      <tr><td>Deposit due now</td><td>${money(e.deposit)}</td></tr><tr><td>Due at your appointment</td><td>${money(e.price - e.deposit)}</td></tr></table>
+    <p class="hint">Minh confirms the final price at your appointment.</p>`;
+  $('submit').textContent = `Pay ${money(e.deposit)} test deposit and book`;
+}
+
+function route() {
+  let checkout = location.hash === '#checkout';
+  if (checkout && start === null && $('done').hidden) { history.replaceState(null, '', '#book'); checkout = false; }
+  const was = !$('checkout').hidden;
+  document.querySelectorAll('main > section').forEach((el) => { el.hidden = (el.id === 'checkout') !== checkout; });
+  if (checkout) {
+    if (start !== null) drawCheckout();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!was) $('checkoutTitle').focus({ preventScroll: true });
+  } else if (was) {
+    $('done').hidden = true; $('pay').hidden = false;
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+  }
 }
 
 const actions = {
@@ -162,7 +178,8 @@ const actions = {
   month: (v) => { month = new Date(month.getFullYear(), month.getMonth() + +v, 1); drawBooking(); },
   date: (v) => { date = v; start = null; drawBooking(); },
   slot: (v) => { start = +v; $('formError').textContent = ''; drawBooking(); },
-  again: () => { $('done').hidden = true; $('booking').hidden = false; date = start = null; drawBooking(); },
+  checkout: () => { location.hash = 'checkout'; },
+  again: () => { location.hash = 'book'; },
   calfile: () => downloadCalendar(lastBooking),
 };
 function edit(fn) { selected.forEach((i) => fn(design.nails[i])); changed(); }
@@ -203,7 +220,6 @@ $('form').addEventListener('submit', async (e) => {
   if (working) return;
   const form = e.target, error = $('formError');
   error.textContent = '';
-  if (start === null) { error.textContent = 'Pick a date and start time first.'; return; }
   const fields = [...form.elements].filter((f) => f.name && f.willValidate && f.type !== 'radio');
   fields.forEach((f) => { f.value = f.value.trim(); f.setAttribute('aria-invalid', !f.checkValidity()); });
   const bad = fields.find((f) => !f.checkValidity());
@@ -220,11 +236,13 @@ $('form').addEventListener('submit', async (e) => {
     if (!result.ok) throw new Error(result.message);
     lastBooking = await bookings.confirm(held.id, result.reference);
     $('done').innerHTML = `<h2>Test booking saved</h2><p><b>${longDate(date)}, ${clock(start)} to ${clock(start + minutes)}</b><br>${esc(held.customer.name)}, estimated total ${money(price)}. Deposit reference ${esc(result.reference)}.</p>
-      <div class="minis">${design.nails.map((n) => nailSvg(n, design.shape, design.length)).join('')}</div><p>No card was charged and Minh has not been notified, because this site is still in test mode.</p>
+      <div class="minis">${design.nails.map((n) => nailSvg(n, design.shape, design.length, 0)).join('')}</div><p>No card was charged and Minh has not been notified, because this site is still in test mode.</p>
       <div class="row"><button type="button" class="btn" data-act="calfile">Add to calendar</button><button type="button" class="btn line" data-act="again">Make another booking</button></div>`;
     $('done').hidden = false;
-    $('booking').hidden = true;
-    $('done').focus();
+    $('pay').hidden = true;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    $('done').focus({ preventScroll: true });
+    date = start = null;
   } catch (err) {
     if (held) await bookings.cancel(held.id);
     error.textContent = err.message;
@@ -233,6 +251,7 @@ $('form').addEventListener('submit', async (e) => {
   $('submit').disabled = false;
   busy = await bookings.listBusy();
   drawBooking();
+  if (start === null) { if ($('done').hidden) location.hash = 'book'; } else drawCheckout();
 });
 
 try { catalog = await loadCatalog(); } catch (err) { console.error(err); }
@@ -246,3 +265,5 @@ try {
 busy = await bookings.listBusy();
 payments.mount($('payment'));
 drawHero(); drawCatalog(); drawDesigner(); drawBooking();
+addEventListener('hashchange', route);
+route();
