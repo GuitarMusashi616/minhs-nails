@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nails by Minh | Custom nail appointments</title>
+<meta name="description" content="Design each nail, see the estimated cost and time, and book an appointment with Minh.">
+<meta property="og:title" content="Nails by Minh">
+<meta property="og:description" content="Design each nail, see the estimate, and book your appointment.">
+<meta name="theme-color" content="#F9BCCB">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#designer">Skip to the nail designer</a>
+<p class="testbar">Preview site: bookings and payments are in test mode, so no real appointment is made.</p>
+<header class="top">
+  <a class="logo" href="#home">Nails <i>by</i> Minh</a>
+  <nav aria-label="Main"><a href="#designs">Designs</a><a href="#designer">Customize</a><a class="btn small" href="#book">Book</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-copy">
+      <h1>Ten nails.<br><i>Ten little canvases.</i></h1>
+      <p>Pick a design and color for every finger, see what it costs and how long it takes, then book your time with Minh.</p>
+      <div class="row"><a class="btn" href="#designer">Design your set</a><a class="btn line" href="#designs">Browse designs</a></div>
+    </div>
+    <div class="hero-hand" id="heroHand"></div>
+    <div class="hero-sets" id="heroSets" role="group" aria-label="Preview a set"></div>
+  </section>
+
+  <section class="wrap" id="designs">
+    <div class="head"><h2>The design book</h2><p>Start from a full set, then change anything you like.</p></div>
+    <div class="chips" id="themes" role="group" aria-label="Filter by theme"></div>
+    <div class="sets" id="sets"></div>
+  </section>
+
+  <section class="studio" id="designer">
+    <div class="wrap">
+      <div class="head"><h2>Customize your set</h2><p>Tap a nail, then choose its design, color and finish.</p></div>
+      <div class="designer">
+        <div class="stage">
+          <div class="stagebar" id="selectbar"></div>
+          <div class="hands" id="hands"></div>
+          <div class="estimate" id="estimate" aria-live="polite"></div>
+        </div>
+        <div class="controls" id="controls"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="book">
+    <div class="head"><h2>Book your time</h2><p id="bookIntro"></p></div>
+    <div class="booking" id="booking">
+      <div><div class="cal" id="calendar"></div></div>
+      <div class="times" id="times"></div>
+      <form id="form" novalidate>
+        <h3>Your details</h3>
+        <label>Name<input name="name" autocomplete="name" required maxlength="80"></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" required maxlength="30"></label>
+        <label>Notes for Minh (optional)<textarea name="notes" rows="3" maxlength="600" placeholder="Allergies, inspiration, nail concerns"></textarea></label>
+        <div id="payment"></div>
+        <div id="summary" class="summary"></div>
+        <p class="error" id="formError" role="alert"></p>
+        <button class="btn wide" id="submit"></button>
+      </form>
+    </div>
+    <div id="done" class="done" tabindex="-1" hidden></div>
+  </section>
+</main>
+<footer><span class="logo">Nails <i>by</i> Minh</span><a href="studio.html">Minh’s studio</a></footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+{
+  "designs": [
+    {
+      "id": "cherry-picnic",
+      "name": "Cherry picnic",
+      "theme": "Sweet",
+      "description": "Gingham, glossy red and hand-painted cherries.",
+      "shape": "almond",
+      "length": "medium",
+      "sample": true,
+      "nails": [
+        {
+          "design": "solid",
+          "a": "#B80F33",
+          "b": "#FFFFFF",
+          "finish": "gloss"
+        },
+        {
+          "design": "gingham",
+          "a": "#F7F1E8",
+          "b": "#B80F33",
+          "finish": "gloss"
+        },
+        {
+          "design": "cherries",
+          "a": "#F7F1E8",
+          "b": "#B80F33",
+          "finish": "gloss"
+        },
+        {
+          "design": "solid",
+          "a": "#B80F33",
+          "b": "#FFFFFF",
+          "finish": "gloss"
+        },
+        {
+          "design": "french",
+          "a": "#EBCDBE",
+          "b": "#B80F33",
+          "finish": "gloss"
+        }
+      ]
+    },
+    {
+      "id": "first-snow",
+      "name": "First snow",
+      "theme": "Seasonal",
+      "description": "Icy blue snowflakes over midnight and silver.",
+      "shape": "coffin",
+      "length": "long",
+      "sample": true,
+      "nails": [
+        {
+          "design": "solid",
+          "a": "#17203F",
+          "b": "#FFFFFF",
+          "finish": "gloss"
+        },
+        {
+          "design": "snowflake",
+          "a": "#17203F",
+          "b": "#FFFFFF",
+          "finish": "gloss"
+        },
+        {
+          "design": "glitterfade",
+          "a": "#A9D2EF",
+          "b": "#C4C9D1",
+          "finish": "gloss"
+        },
+        {
+          "design": "snowflake",
+          "a": "#A9D2EF",
+          "b": "#FFFFFF",
+          "finish": "gloss"
+        },
+        {
+          "design": "cateye",
+          "a": "#17203F",
+          "b": "#A9D2EF",
+          "finish": "gloss"
+        }
+      ]
+    },
+    {
+      "id": "tortoise-gold",
+      "name": "Tortoise & gold",
+      "theme": "Classic",
+      "description": "Amber shell with a line-up of warm metallics.",
+      "shape": "square",
+      "length": "short",
+      "sample": true,
+      "nails": [
+        {
+          "design": "tortoise",
+          "a": "#C77A2C",
+          "b": "#3B1D10",
+          "finish": "gloss"
+        },
+        {
+          "design": "solid",
+          "a": "#4A2C20",
+          "b": "#FFFFFF",
+          "finish": "gloss"
+        },
+        {
+          "design": "tortoise",
+          "a": "#C77A2C",
+          "b": "#3B1D10",
+          "finish": "gloss"
+        },
+        {
+          "design": "solid",
+          "a": "#BF9550",
+          "b": "#FFFFFF",
+          "finish": "chrome"
+        },
+        {
+          "design": "tortoise",
+          "a": "#C77A2C",
+          "b": "#3B1D10",
+          "finish": "gloss"
+        }
+      ]
+    },
+    {
+      "id": "daisy-field",
+      "name": "Daisy field",
+      "theme": "Garden",
+      "description": "Loose white daisies on matcha and butter.",
+      "shape": "round",
+      "length": "short",
+      "sample": true,
+      "nails": [
+        {
+          "design": "solid",
+          "a": "#B5C98A",
+          "b": "#FFFFFF",
+          "finish": "gloss"
+        },
+        {
+          "design": "daisy",
+          "a": "#B5C98A",
+          "b": "#FFFFFF",
+          "finish": "gloss"
+        },
+        {
+          "design": "solid",
+          "a": "#F7E08D",
+          "b": "#FFFFFF",
+          "finish": "gloss"
+        },
+        {
+          "design": "daisy",
+          "a": "#A9D2EF",
+          "b": "#FFFFFF",
+          "finish": "gloss"
+        },
+        {
+          "design": "french",
+          "a": "#EBCDBE",
+          "b": "#B5C98A",
+          "finish": "gloss"
+        }
+      ]
+    },
+    {
+      "id": "midnight-cat",
+      "name": "Midnight cat eye",
+      "theme": "After dark",
+      "description": "Magnetic violet light with a few cut gems.",
+      "shape": "stiletto",
+      "length": "long",
+      "sample": true,
+      "nails": [
+        {
+          "design": "cateye",
+          "a": "#17151A",
+          "b": "#6B3A92",
+          "finish": "gloss"
+        },
+        {
+          "design": "cateye",
+          "a": "#17151A",
+          "b": "#CDB8EC",
+          "finish": "gloss"
+        },
+        {
+          "design": "cateye",
+          "a": "#17151A",
+          "b": "#6B3A92",
+          "finish": "gloss",
+          "gem": true
+        },
+        {
+          "design": "stars",
+          "a": "#17151A",
+          "b": "#CDB8EC",
+          "finish": "gloss"
+        },
+        {
+          "design": "cateye",
+          "a": "#17151A",
+          "b": "#6B3A92",
+          "finish": "gloss"
+        }
+      ]
+    },
+    {
+      "id": "ribbon-club",
+      "name": "Ribbon club",
+      "theme": "Sweet",
+      "description": "Ballet pink bows and a crisp white tip.",
+      "shape": "almond",
+      "length": "long",
+      "sample": true,
+      "nails": [
+        {
+          "design": "solid",
+          "a": "#F4C6CF",
+          "b": "#FFFFFF",
+          "finish": "gloss"
+        },
+        {
+          "design": "french",
+          "a": "#F4C6CF",
+          "b": "#FFFFFF",
+          "finish": "gloss"
+        },
+        {
+          "design": "bow",
+          "a": "#F7F1E8",
+          "b": "#EE86A2",
+          "finish": "gloss"
+        },
+        {
+          "design": "dots",
+          "a": "#F4C6CF",
+          "b": "#FFFFFF",
+          "finish": "gloss"
+        },
+        {
+          "design": "french",
+          "a": "#F4C6CF",
+          "b": "#FFFFFF",
+          "finish": "gloss",
+          "gem": true
+        }
+      ]
+    },
+    {
+      "id": "bridal-marble",
+      "name": "Bridal marble",
+      "theme": "Wedding",
+      "description": "Soft stone veining, milk polish, a little sparkle.",
+      "shape": "almond",
+      "length": "medium",
+      "sample": true,
+      "nails": [
+        {
+          "design": "solid",
+          "a": "#F7F1E8",
+          "b": "#FFFFFF",
+          "finish": "gloss"
+        },
+        {
+          "design": "marble",
+          "a": "#F7F1E8",
+          "b": "#8C8790",
+          "finish": "gloss"
+        },
+        {
+          "design": "ombre",
+          "a": "#EBCDBE",
+          "b": "#F7F1E8",
+          "finish": "gloss"
+        },
+        {
+          "design": "glitterfade",
+          "a": "#EBCDBE",
+          "b": "#BF9550",
+          "finish": "gloss",
+          "gem": true
+        },
+        {
+          "design": "marble",
+          "a": "#F7F1E8",
+          "b": "#8C8790",
+          "finish": "gloss"
+        }
+      ]
+    },
+    {
+      "id": "hot-rod",
+      "name": "Hot rod",
+      "theme": "After dark",
+      "description": "Chrome, checkers and tangerine flames.",
+      "shape": "coffin",
+      "length": "long",
+      "sample": true,
+      "nails": [
+        {
+          "design": "solid",
+          "a": "#17151A",
+          "b": "#FFFFFF",
+          "finish": "gloss"
+        },
+        {
+          "design": "flames",
+          "a": "#17151A",
+          "b": "#F2703A",
+          "finish": "gloss"
+        },
+        {
+          "design": "checker",
+          "a": "#F7F1E8",
+          "b": "#17151A",
+          "finish": "gloss"
+        },
+        {
+          "design": "solid",
+          "a": "#C4C9D1",
+          "b": "#FFFFFF",
+          "finish": "chrome"
+        },
+        {
+          "design": "flames",
+          "a": "#F7E08D",
+          "b": "#E63B7A",
+          "finish": "gloss"
+        }
+      ]
+    },
+    {
+      "id": "sunset-aura",
+      "name": "Sunset aura",
+      "theme": "Retro",
+      "description": "Blurred halos in peony, apricot and marigold.",
+      "shape": "round",
+      "length": "medium",
+      "sample": true,
+      "nails": [
+        {
+          "design": "aura",
+          "a": "#F8B68A",
+          "b": "#E63B7A",
+          "finish": "gloss"
+        },
+        {
+          "design": "aura",
+          "a": "#F4C6CF",
+          "b": "#F2703A",
+          "finish": "gloss"
+        },
+        {
+          "design": "swirl",
+          "a": "#F7F1E8",
+          "b": "#F2703A",
+          "finish": "gloss"
+        },
+        {
+          "design": "aura",
+          "a": "#F7E08D",
+          "b": "#E63B7A",
+          "finish": "gloss"
+        },
+        {
+          "design": "ombre",
+          "a": "#F8B68A",
+          "b": "#E63B7A",
+          "finish": "gloss"
+        }
+      ]
+    }
+  ]
+}
