@@ -126,15 +126,33 @@ const fingerPath = (len, w) => {
   return `M${-h} 40L${-h} ${-len * 0.4}C${-h - 1} ${-len * 0.55} ${-t} ${-len * 0.62} ${-t} ${-len + t}C${-t} ${-len - 2} ${t} ${-len - 2} ${t} ${-len + t}C${t} ${-len * 0.62} ${h + 1} ${-len * 0.55} ${h} ${-len * 0.4}L${h} 40Z`;
 };
 // side: 0 = left hand (nails 0-4), 1 = right hand (nails 5-9)
-// The hand is a simple illustration on purpose; only the nails are realistic.
+// The hand is a softly shaded illustration on purpose; only the nails are realistic.
+let handCount = 0;
 export function handSvg(design, side, selected, { box = HAND_BOX, sharp = 1.6, still = false, label = `${side ? 'Right' : 'Left'} hand` } = {}) {
   const L = LENGTH_UNITS[design.length];
   const outline = nailPath(design.shape, L);
   const [, skin, crease] = SKINS[design.skin] || SKINS[1];
-  const fingers = HAND.map(([x, y, r, len, w], f) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="${fingerPath(len, w)}" fill="${skin}"/>` +
-    (f ? [0.36, 0.62] : [0.5]).map((p) => `<path d="M${-w * 0.24} ${-len * p}q${w * 0.24} 5 ${w * 0.48} 0M${-w * 0.17} ${-len * p + 7}q${w * 0.17} 4 ${w * 0.34} 0" fill="none" stroke="${crease}" stroke-width="2" stroke-linecap="round" opacity=".55"/>`).join('') + '</g>').join('');
-  const palm = `<path fill="${skin}" d="M116 380C117 424 108 440 84 462L131 541C160 568 172 596 172 660H300C300 604 330 520 330 410 318 372 268 366 222 360 170 356 128 352 116 380Z"/>`;
-  const knuckles = [[150, 402], [203, 390], [256, 398], [301, 424]].map(([x, y]) => `<path d="M${x - 12} ${y}q12-6 24 0" fill="none" stroke="${crease}" stroke-width="2" stroke-linecap="round" opacity=".35"/>`).join('');
+  const id = `hand${++handCount}`;
+  const soft = (n) => `filter="url(#${id}b${n})"`;
+  const glow = (x, y, r, o) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.8}" fill="url(#${id}w)" opacity="${o}"/>`;
+  const fingers = HAND.map(([x, y, r, len, w], f) => {
+    const h = w / 2, d = fingerPath(len, w), edge = d.replace(/^M(\S+) 40/, 'M$1 6').replace(/ 40Z$/, ' 6');
+    return `<g transform="translate(${x} ${y}) rotate(${r})"><clipPath id="${id}f${f}"><path d="${d}"/></clipPath><path d="${d}" fill="${skin}"/><linearGradient id="${id}g${f}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${f ? -len * 0.02 : -len * 0.1}" y2="${-len * (f ? 0.34 : 0.5)}"><stop stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="${id}m${f}" maskUnits="userSpaceOnUse" x="-60" y="-280" width="120" height="340"><rect x="-60" y="-280" width="120" height="340" fill="url(#${id}g${f})"/></mask><g clip-path="url(#${id}f${f})"><g mask="url(#${id}m${f})">` +
+      `<path d="${edge}" fill="none" stroke="${crease}" stroke-width="11" opacity=".6" ${soft(6)}/>` +
+      `<path d="M${h} 0V${-len * 0.94}" stroke="${crease}" stroke-width="12" opacity=".4" ${soft(6)}/>` +
+      `<path d="M${-h * 0.25} ${-len * 0.12}V${-len * 0.72}" stroke="#fff" stroke-width="${h * 0.55}" stroke-linecap="round" opacity=".2" ${soft(6)}/>` +
+      glow(0, -len + h * 0.9, w * 0.62, 0.55) + (f ? glow(0, -len * 0.38, w * 0.5, 0.2) : '') + '</g></g>' +
+      (f ? [0.38, 0.64] : [0.5]).map((p) => `<path d="M${-w * 0.2} ${-len * p}q${w * 0.2} 4 ${w * 0.4} 0" fill="none" stroke="${crease}" stroke-width="1.8" stroke-linecap="round" opacity=".5"/>`).join('') + '</g>';
+  }).join('');
+  const palmPath = 'M116 380C117 424 108 440 84 462L131 541C160 568 172 596 172 660H300C300 604 330 520 330 410 318 372 268 366 222 360 170 356 128 352 116 380Z';
+  const palm = `<clipPath id="${id}p"><path d="${palmPath}"/></clipPath><path d="${palmPath}" fill="${skin}"/>`;
+  // Rounds off the gaps where the fingers meet.
+  const webs = `<path fill="${skin}" d="M156 382V345H162Q168 374 172 345H180V382ZM218 382V342H226.6Q230 370 233.4 342H242V382ZM274 398V358H285Q290 386 297 358L308 364V402Z"/>`;
+  const shading = `<g clip-path="url(#${id}p)"><path d="M131 541C160 568 172 596 172 665M300 665C300 604 330 520 330 410" fill="none" stroke="${crease}" stroke-width="16" opacity=".55" ${soft(9)}/>` +
+    `<path d="M172 420 196 540M224 410 226 540M276 420 256 540" fill="none" stroke="${crease}" stroke-width="8" opacity=".1" ${soft(9)}/>` +
+    `<path d="M200 405 212 550M252 410 242 550" fill="none" stroke="#fff" stroke-width="16" opacity=".07" ${soft(9)}/></g>` +
+    [[150, 402], [203, 390], [256, 398], [301, 424]].map(([x, y]) => glow(x, y, 24, 0.16) + `<path d="M${x - 10} ${y}q10-5 20 0" fill="none" stroke="${crease}" stroke-width="1.8" stroke-linecap="round" opacity=".3"/>`).join('');
+  const defs = `<defs>${[6, 9].map((n) => `<filter id="${id}b${n}" x="-60" y="-280" width="460" height="1000" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="${n}"/></filter>`).join('')}<radialGradient id="${id}w"><stop stop-color="#D9485A" stop-opacity=".42"/><stop offset="1" stop-color="#D9485A" stop-opacity="0"/></radialGradient></defs>`;
   const nails = HAND.map(([x, y, r, len, w], f) => {
     const i = side * 5 + f;
     const k = (w * 0.7) / 100;
@@ -145,5 +163,5 @@ export function handSvg(design, side, selected, { box = HAND_BOX, sharp = 1.6, s
     return `<g class="pick" role="button" tabindex="0" data-nail="${i}" data-k="nail${i}" aria-pressed="${selected.has(i)}" aria-label="${esc(name)}" ${at}>` +
       `<rect x="-22" y="-14" width="144" height="${L + 40}" fill="transparent"/>${nail}<path class="ring" d="${outline}"/></g>`;
   }).join('');
-  return `<svg class="hand" viewBox="${box.join(' ')}" role="${still ? 'img' : 'group'}" aria-label="${esc(label)}"><g ${side ? '' : 'transform="translate(325 0) scale(-1 1)"'}>${palm}${fingers}${knuckles}${nails}</g></svg>`;
+  return `<svg class="hand" viewBox="${box.join(' ')}" role="${still ? 'img' : 'group'}" aria-label="${esc(label)}"><g ${side ? '' : 'transform="translate(325 0) scale(-1 1)"'}>${defs}${palm}${webs}${fingers}${shading}${nails}</g></svg>`;
 }

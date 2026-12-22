@@ -36,7 +36,7 @@ The nine starting sets are computer-rendered samples, not photos of Minh's work,
 
 ## How the nails are drawn
 
-[`js/render.js`](js/render.js) shades every nail pixel by pixel: curvature, a softbox reflection for gel, satin falloff for matte, separate flakes for glitter, and banded reflections for chrome. The hand is a simple illustration, so the nails stand out.
+[`js/render.js`](js/render.js) shades every nail pixel by pixel: curvature, a softbox reflection for gel, satin falloff for matte, separate flakes for glitter, and banded reflections for chrome. The hand is a softly shaded illustration, so the nails stand out.
 
 These openly licensed photos were studied as lighting and material references. None of them is included in the site.
 
