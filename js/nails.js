@@ -111,31 +111,39 @@ export const nailImage = (nail, shape, length, sharp, seed) => {
 export const nailSvg = (nail, shape, length, seed = 0, sharp = 1) => `<svg class="nail" viewBox="-8 -8 116 ${(LENGTH_UNITS[length] || 150) + 20}" aria-hidden="true">${nailImage(nail, shape, length, sharp, seed)}</svg>`;
 
 export const SKINS = [
-  ['Porcelain', '#F6DCCB'], ['Fair', '#EFC6A8'], ['Tan', '#D9A27A'],
-  ['Brown', '#AE7350'], ['Deep', '#7B4A33'], ['Ebony', '#4F2E23'],
+  ['Porcelain', '#F6DCCB', '#D9AC94'], ['Fair', '#EFC6A8', '#CF9875'], ['Tan', '#D9A27A', '#B27B55'],
+  ['Brown', '#AE7350', '#855135'], ['Deep', '#7B4A33', '#58311F'], ['Ebony', '#4F2E23', '#331A13'],
 ];
 export const FINGERS = ['thumb', 'index', 'middle', 'ring', 'pinky'];
 
 // x, y, angle, length and width of each finger on a right hand, seen from the back.
-export const HAND_BOX = [-45, 45, 415, 590];
-export const HAND = [
-  [152, 520, -47, 192, 57], [143, 392, -9, 190, 49], [200, 376, -2, 222, 51], [256, 386, 5, 200, 49], [306, 416, 13, 158, 42],
+const HAND_BOX = [-45, 45, 415, 590];
+const HAND = [
+  [152, 520, -47, 192, 60], [143, 392, -9, 190, 53], [200, 376, -2, 222, 55], [256, 386, 5, 200, 53], [306, 416, 13, 158, 46],
 ];
+const fingerPath = (len, w) => {
+  const h = w / 2, t = h * 0.86;
+  return `M${-h} 40L${-h} ${-len * 0.4}C${-h - 1} ${-len * 0.55} ${-t} ${-len * 0.62} ${-t} ${-len + t}C${-t} ${-len - 2} ${t} ${-len - 2} ${t} ${-len + t}C${t} ${-len * 0.62} ${h + 1} ${-len * 0.55} ${h} ${-len * 0.4}L${h} 40Z`;
+};
 // side: 0 = left hand (nails 0-4), 1 = right hand (nails 5-9)
-// The skin comes from tools/render-hands.mjs, which uses the same HAND numbers.
+// The hand is a simple illustration on purpose; only the nails are realistic.
 export function handSvg(design, side, selected, { box = HAND_BOX, sharp = 1.6, still = false, label = `${side ? 'Right' : 'Left'} hand` } = {}) {
   const L = LENGTH_UNITS[design.length];
   const outline = nailPath(design.shape, L);
-  const [x0, y0, w0, h0] = HAND_BOX;
+  const [, skin, crease] = SKINS[design.skin] || SKINS[1];
+  const fingers = HAND.map(([x, y, r, len, w], f) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="${fingerPath(len, w)}" fill="${skin}"/>` +
+    (f ? [0.36, 0.62] : [0.5]).map((p) => `<path d="M${-w * 0.24} ${-len * p}q${w * 0.24} 5 ${w * 0.48} 0M${-w * 0.17} ${-len * p + 7}q${w * 0.17} 4 ${w * 0.34} 0" fill="none" stroke="${crease}" stroke-width="2" stroke-linecap="round" opacity=".55"/>`).join('') + '</g>').join('');
+  const palm = `<path fill="${skin}" d="M116 380C117 424 108 440 84 462L131 541C160 568 172 596 172 660H300C300 604 330 520 330 410 318 372 268 366 222 360 170 356 128 352 116 380Z"/>`;
+  const knuckles = [[150, 402], [203, 390], [256, 398], [301, 424]].map(([x, y]) => `<path d="M${x - 12} ${y}q12-6 24 0" fill="none" stroke="${crease}" stroke-width="2" stroke-linecap="round" opacity=".35"/>`).join('');
   const nails = HAND.map(([x, y, r, len, w], f) => {
     const i = side * 5 + f;
-    const k = (w * 0.71) / 100;
-    const at = `transform="translate(${x} ${y}) rotate(${r}) translate(${-50 * k} ${-len + w * 0.8 - L * k}) scale(${k})"`;
+    const k = (w * 0.7) / 100;
+    const at = `transform="translate(${x} ${y}) rotate(${r}) translate(${-50 * k} ${-len + w * 0.76 - L * k}) scale(${k})"`;
     const nail = nailImage(design.nails[i], design.shape, design.length, sharp, f);
     if (still) return `<g ${at}>${nail}</g>`;
     const name = `${side ? 'Right' : 'Left'} ${FINGERS[f]}: ${designInfo(design.nails[i].design).name}`;
     return `<g class="pick" role="button" tabindex="0" data-nail="${i}" data-k="nail${i}" aria-pressed="${selected.has(i)}" aria-label="${esc(name)}" ${at}>` +
       `<rect x="-22" y="-14" width="144" height="${L + 40}" fill="transparent"/>${nail}<path class="ring" d="${outline}"/></g>`;
   }).join('');
-  return `<svg class="hand" viewBox="${box.join(' ')}" role="${still ? 'img' : 'group'}" aria-label="${esc(label)}"><g ${side ? '' : 'transform="translate(325 0) scale(-1 1)"'}><image href="assets/hands/${SKINS[design.skin] ? design.skin : 1}.webp" x="${x0}" y="${y0}" width="${w0}" height="${h0}"/>${nails}</g></svg>`;
+  return `<svg class="hand" viewBox="${box.join(' ')}" role="${still ? 'img' : 'group'}" aria-label="${esc(label)}"><g ${side ? '' : 'transform="translate(325 0) scale(-1 1)"'}>${palm}${fingers}${knuckles}${nails}</g></svg>`;
 }

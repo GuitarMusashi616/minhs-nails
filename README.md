@@ -4,7 +4,7 @@
 
 **Live site: https://guitarmusashi616.github.io/minhs-nails/**
 
-Design each fingernail on a realistic hand, pick a time, and book. Price and duration appear only at checkout. Minh adds new designs from photos in the [studio](https://guitarmusashi616.github.io/minhs-nails/studio.html).
+Design each fingernail with a realistic preview, pick a time, and book. Price and duration appear only at checkout. Minh adds new designs from photos in the [studio](https://guitarmusashi616.github.io/minhs-nails/studio.html).
 
 > The site is in test mode. Payments are simulated, and bookings are saved only in the visitor's own browser. Minh is not notified and visitors cannot see each other's bookings. See [Going live](#going-live).
 
@@ -36,7 +36,7 @@ The nine starting sets are computer-rendered samples, not photos of Minh's work,
 
 ## How the nails are drawn
 
-[`js/render.js`](js/render.js) shades every nail pixel by pixel: curvature, a softbox reflection for gel, satin falloff for matte, separate flakes for glitter, and banded reflections for chrome. The hand is a 3D render made by [`tools/render-hands.mjs`](tools/render-hands.mjs), so no real person's hand is shown.
+[`js/render.js`](js/render.js) shades every nail pixel by pixel: curvature, a softbox reflection for gel, satin falloff for matte, separate flakes for glitter, and banded reflections for chrome. The hand is a simple illustration, so the nails stand out.
 
 These openly licensed photos were studied as lighting and material references. None of them is included in the site.
 
