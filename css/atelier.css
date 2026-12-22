@@ -1,0 +1,33 @@
+/* The Atelier: a quiet gallery. Larger type and stronger contrast than the Original. */
+:root{--ink:#15282B;--soft:#465A5D;--cherry:#12484D;--cherry-dark:#0B3337;--peony:#DCE3E1;--blush:#EDF1F0;--line:#BFCBC9;--butter:#EFE6C8;--display:Marcellus,Optima,Georgia,serif}
+body{font-family:Mulish,system-ui,sans-serif;font-size:18px;line-height:1.6}
+h1,h2,.set h3,.policies h3{font-weight:400;letter-spacing:0}h1{font-size:clamp(2.7rem,5vw,4.6rem);line-height:1.08}h2{line-height:1.12}
+.wrap{padding-top:104px;padding-bottom:104px}
+.testbar{font-size:.9rem}
+.top{background:#fff;border-bottom:1px solid var(--line);padding-top:16px;padding-bottom:16px}
+.logo{font-weight:400}.top .logo small{font:500 .95rem Mulish,sans-serif;color:var(--soft);margin-left:10px}
+.btn,.chip,.slot,.tag{border-radius:2px}.btn{padding:14px 28px}.btn.small{padding:9px 20px}
+.chip{padding:10px 18px}.stagebar .chip{padding:8px 14px;font-size:1rem}.stagebar label{font-size:1rem}
+.stage,.order,.done,.testpay,.tile{border-radius:3px}.tile{font-size:.95rem}.tiles{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.day{border-radius:2px;background:var(--blush)}
+input:not([type=checkbox],[type=radio],[type=color],[type=range]),textarea,select{border-color:#7F9291;border-radius:2px;font-size:1.05rem;padding:13px 14px}
+form>label,.field,.testpay,.agree .policies{font-size:1.05rem}input[type=checkbox],input[type=radio]{width:22px;height:22px}
+.hint,.group legend small{font-size:1rem}.sws{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}.sw{width:42px;height:42px}
+.pick:hover .ring{stroke:rgba(18,72,77,.35)}.day:disabled{color:#6F8180}
+
+/* The hero is a framed piece on the wall. */
+.hero{grid-template-columns:1fr 1fr;column-gap:72px;min-height:min(780px,calc(100svh - 100px))}
+.hero-copy{gap:28px;padding-top:64px}.hero-copy p{font-size:1.3rem}
+.hero-hand{align-self:center;justify-self:center;width:min(100%,470px);margin:56px 0;background:#F6F8F7;border:12px solid #15282B;outline:1px solid #A98B4F;outline-offset:-20px;box-shadow:0 22px 34px -16px rgba(21,40,43,.5);padding:34px 34px 0;overflow:hidden}
+.hero-hand .hand{width:100%;margin:0 0 -90px}
+.hero-sets{gap:4px 26px;padding-bottom:56px}.hero-sets button{padding:10px 0}
+
+.sets{gap:64px 36px;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr))}
+.set-art{background:var(--blush);border-radius:0;height:300px;border-bottom:1px solid #A98B4F}.set h3{font-size:1.7rem}
+.studio{background:var(--peony)}
+.policies{gap:48px}#policies .policies>div{border-top:1px solid #A98B4F;padding-top:22px}
+#policies{border-top:1px solid var(--line)}
+@media(max-width:980px){#policies .policies{gap:32px}}
+@media(max-width:700px){
+  .wrap{padding-top:68px;padding-bottom:68px}.top .logo small{display:none}.top nav{gap:14px;font-size:1rem}.btn.small{padding:8px 14px}
+  .hero{grid-template-columns:1fr}.hero-copy{padding-top:44px}.hero-hand{margin:26px auto 44px;width:min(100%,330px);padding:24px 24px 0}.hero-sets{padding-bottom:0}
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Atelier | Nails by Minh</title>
+<meta name="description" content="Classic and artistic manicures, designed by you and painted by Minh.">
+<meta property="og:title" content="The Atelier, Nails by Minh">
+<meta property="og:description" content="Classic and artistic manicures, designed by you and painted by Minh.">
+<meta name="theme-color" content="#DCE3E1">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/atelier.css">
+</head>
+<body data-site="atelier">
+<a class="skip" href="#designer">Skip to the nail designer</a>
+<p class="testbar">Preview site: bookings and payments are in test mode, so no real appointment is made.</p>
+<header class="top">
+  <a class="logo" href="#home">The Atelier <small>Nails by Minh</small></a>
+  <nav aria-label="Main"><a class="opt" href="#designs">Collection</a><a class="opt" href="#designer">Design</a><a href="../">All sites</a><a class="btn small" href="#book">Book a visit</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-copy">
+      <h1>Fine art, worn at your fingertips</h1>
+      <p>Choose a finished look or compose your own. Minh paints it by hand at your appointment.</p>
+      <div class="row"><a class="btn" href="#designer">Design your manicure</a><a class="btn line" href="#designs">View the collection</a></div>
+    </div>
+    <div class="hero-hand" id="heroHand"></div>
+    <div class="hero-sets" id="heroSets" role="group" aria-label="Preview a set"></div>
+  </section>
+
+  <section class="wrap" id="designs">
+    <div class="head"><h2>The collection</h2><p>Each look can be worn as shown or adjusted to suit you.</p></div>
+    <div class="chips" id="themes" role="group" aria-label="Filter by theme"></div>
+    <div class="sets" id="sets"></div>
+  </section>
+
+  <section class="studio" id="designer">
+    <div class="wrap">
+      <div class="head"><h2>Compose your manicure</h2><p>Select a nail, then choose its design, color and finish.</p></div>
+      <div class="designer">
+        <div class="stage">
+          <div class="stagebar" id="selectbar"></div>
+          <div class="view"><div class="hands" id="hands"></div><div class="closeup" id="closeup" aria-hidden="true"></div></div>
+          <div class="next"><a class="btn wide" href="#book">Pick a time</a></div>
+        </div>
+        <div class="controls" id="controls"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="book">
+    <div class="head"><h2>Arrange your visit</h2><p>Select a date to see the times available for your design.</p></div>
+    <div class="booking">
+      <div class="cal" id="calendar"></div>
+      <div><div class="times" id="times"></div>
+        <div class="go"><p id="chosen" aria-live="polite"></p><button type="button" class="btn wide" id="toCheckout" data-act="checkout" disabled>Continue to checkout</button></div></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="policies">
+    <div class="head"><h2>Policies</h2><p>What to expect when you book, change plans or pay.</p></div>
+    <div class="policies" data-policies></div>
+  </section>
+
+  <section class="wrap" id="checkout" hidden>
+    <div id="pay">
+      <div class="head"><h2 id="checkoutTitle" tabindex="-1">Checkout</h2><p><a href="#designer">Change design</a> or <a href="#book">change time</a></p></div>
+      <div class="checkout">
+        <form id="form" novalidate>
+          <h3>Your details</h3>
+          <label>Name<input name="name" autocomplete="name" required maxlength="80"></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" required maxlength="30"></label>
+          <label>Notes for Minh (optional)<textarea name="notes" rows="3" maxlength="600" placeholder="Allergies, inspiration, nail concerns"></textarea></label>
+          <div id="payment"></div>
+          <div class="agree"><label class="check"><input type="checkbox" name="agree" required> I agree to the booking, cancellation and payment policies</label>
+            <details><summary>Read the policies</summary><div class="policies" data-policies></div></details></div>
+          <p class="error" id="formError" role="alert"></p>
+          <button class="btn wide" id="submit"></button>
+        </form>
+        <aside class="order" id="order" aria-label="Your appointment"></aside>
+      </div>
+    </div>
+    <div id="done" class="done" tabindex="-1" hidden></div>
+  </section>
+</main>
+<footer><span class="logo">The Atelier</span><span class="foot"><a href="#policies">Policies</a><a href="../">All sites</a><a href="../studio.html">Minh’s studio</a></span></footer>
+<script type="module" src="../js/app.js"></script>
+</body>
+</html>

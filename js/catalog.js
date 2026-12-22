@@ -1,6 +1,9 @@
 // The catalogue = published designs (catalog/designs.json) + drafts saved on this device.
 import { photoSwatches } from './nails.js';
 
+// Pages live in different folders, so catalogue paths are resolved from the site root.
+const fromRoot = (path) => new URL(`../${path}`, import.meta.url).href;
+
 function db(mode, run) {
   return new Promise((resolve, reject) => {
     const open = indexedDB.open('nbm', 1);
@@ -20,13 +23,13 @@ const listDrafts = () => db('readonly', (s) => s.getAll()).catch(() => []);
 
 export async function loadCatalog() {
   const [published, drafts] = await Promise.all([
-    fetch('catalog/designs.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('Could not load the designs.'); return r.json(); }),
+    fetch(fromRoot('catalog/designs.json'), { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('Could not load the designs.'); return r.json(); }),
     listDrafts(),
   ]);
   const live = new Set(published.designs.map((d) => d.id));
   // Once a published draft shows up on the live site, the local copy is no longer needed.
   await Promise.all(drafts.filter((d) => live.has(d.id)).map((d) => deleteDraft(d.id).catch(() => {})));
-  const all = [...drafts.filter((d) => !live.has(d.id)).map((d) => ({ ...d, draft: true })), ...published.designs];
+  const all = [...drafts.filter((d) => !live.has(d.id)).map((d) => ({ ...d, draft: true })), ...published.designs.map((d) => ({ ...d, files: [d.photo, ...(d.swatches || [])].filter(Boolean), ...(d.photo && { photo: fromRoot(d.photo) }), ...(d.swatches && { swatches: d.swatches.map(fromRoot) }) }))];
   photoSwatches.clear();
   for (const d of all) (d.swatches || []).forEach((src, i) => photoSwatches.set(`photo:${d.id}:${i}`, {
     name: d.swatches.length > 1 ? `${d.name} ${i + 1}` : d.name, src, price: d.price ?? 6, minutes: d.minutes ?? 8, photo: true,

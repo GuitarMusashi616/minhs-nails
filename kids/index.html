@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kids | Nails by Minh</title>
+<meta name="description" content="Pick a look, paint every finger and book a kids manicure with Minh.">
+<meta property="og:title" content="Nails by Minh for kids">
+<meta property="og:description" content="Pick a look, paint every finger and book a kids manicure with Minh.">
+<meta name="theme-color" content="#FFDD3C">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/kids.css">
+</head>
+<body>
+<a class="skip" href="#look">Skip to picking your nails</a>
+<p class="testbar">Preview site: bookings and payments are in test mode, so no real appointment is made.</p>
+<header class="top"><a class="logo" href="#home">Minh’s Kids Nails</a><nav aria-label="Main"><a class="opt" href="#policies">For grown-ups</a><a href="../">All sites</a></nav></header>
+<main>
+  <section class="hello" id="home">
+    <h1>Give every finger a party outfit!</h1>
+    <p>Tap a finger friend to change its nail.</p>
+    <a class="btn big" href="#look">Make my nails</a>
+    <div class="friends" id="heroFriends" role="group" aria-label="Finger friends"></div>
+  </section>
+
+  <section class="wizard" id="wizard">
+    <ol class="steps" id="steps" aria-label="Booking steps"></ol>
+
+    <div data-panel="look" id="look">
+      <h2 tabindex="-1">Pick a look</h2>
+      <div class="looks" id="looks"></div>
+      <div class="move"><button type="button" class="btn surprise" data-act="surprise">Surprise me!</button><button type="button" class="btn" data-act="go" data-v="paint">Next: make it yours</button></div>
+    </div>
+
+    <div data-panel="paint" id="paint" hidden>
+      <h2 tabindex="-1">Make it yours</h2>
+      <p class="lead">Tap a finger, then pick a color and a picture. Your other hand will match.</p>
+      <div class="painter"><div class="friends pickable" id="friends" role="group" aria-label="Choose a finger"></div><div class="paints" id="paints"></div></div>
+      <div class="move"><button type="button" class="btn line" data-act="go" data-v="look">Back</button><button type="button" class="btn" data-act="go" data-v="day">Next: pick a day</button></div>
+    </div>
+
+    <div data-panel="day" id="day" hidden>
+      <h2 tabindex="-1">Pick a day</h2>
+      <div class="dayrow" id="days"></div>
+      <button type="button" class="link" id="moreDays" data-act="more">Show more days</button>
+      <div class="when" id="times" aria-live="polite"></div>
+      <div class="move"><button type="button" class="btn line" data-act="go" data-v="paint">Back</button><button type="button" class="btn" id="toBook" data-act="go" data-v="book" disabled>Next: get a grown-up</button></div>
+    </div>
+
+    <div data-panel="book" id="book" hidden>
+      <h2 tabindex="-1">Now get a grown-up!</h2>
+      <p class="lead">A parent or guardian fills in this part and stays for the visit.</p>
+      <div class="checkout">
+        <form id="form" novalidate>
+          <label>Child’s first name<input name="child" autocomplete="off" required maxlength="40"></label>
+          <label>Grown-up’s name<input name="name" autocomplete="name" required maxlength="80"></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" required maxlength="30"></label>
+          <label>Notes for Minh (optional)<textarea name="notes" rows="3" maxlength="600" placeholder="Allergies, skin concerns, anything that helps your child feel comfortable"></textarea></label>
+          <div id="payment"></div>
+          <div class="agree"><label class="check"><input type="checkbox" name="agree" required> I am this child’s parent or guardian, and I agree to the booking, cancellation and payment policies</label>
+            <details><summary>Read the policies</summary><div class="policies" data-policies></div></details></div>
+          <p class="error" id="formError" role="alert"></p>
+          <button class="btn wide" id="submit"></button>
+          <button type="button" class="link" data-act="go" data-v="day">Back to days</button>
+        </form>
+        <aside class="order" id="order" aria-label="Your appointment"></aside>
+      </div>
+    </div>
+    <div id="done" class="done" tabindex="-1" hidden></div>
+  </section>
+
+  <section class="wrap" id="policies">
+    <div class="head"><h2>For grown-ups</h2><p>How booking, cancellations and payment work.</p></div>
+    <div class="policies" data-policies></div>
+  </section>
+</main>
+<footer><span class="logo">Nails by Minh</span><span class="foot"><a href="#policies">Policies</a><a href="../">All sites</a></span></footer>
+<script type="module" src="../js/kids.js"></script>
+</body>
+</html>

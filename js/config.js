@@ -8,6 +8,7 @@ export const config = {
   depositRate: 0.25,
 
   base: { name: 'Gel manicure', price: 45, minutes: 60 },
+  kidsBase: { name: 'Kids manicure', price: 25, minutes: 30 },
   lengths: {
     short: { name: 'Short', price: 0, minutes: 0 },
     medium: { name: 'Medium', price: 10, minutes: 15 },
@@ -37,4 +38,8 @@ export const config = {
   slotEvery: 30,
   noticeHours: 24,
   bookAheadDays: 90,
+
+  // Shown in the policies on every site, along with depositRate, noticeHours and bookAheadDays above.
+  policies: { cancelHours: 24, lateMinutes: 15 },
+  contact: '', // Phone or email customers use to cancel or change a booking. Hidden while empty.
 };

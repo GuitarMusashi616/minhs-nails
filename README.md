@@ -4,6 +4,14 @@
 
 **Live site: https://guitarmusashi616.github.io/minhs-nails/**
 
+The home page is a directory of three sites that share one calendar, checkout and set of policies:
+
+| Site | For | Page | Look |
+|---|---|---|---|
+| [Kids](https://guitarmusashi616.github.io/minhs-nails/kids/) | Children, with a grown-up booking | `kids/`, `js/kids.js`, `css/kids.css` | Bright and playful, four short steps |
+| [The Original](https://guitarmusashi616.github.io/minhs-nails/original/) | Everyone | `original/`, `js/app.js`, `css/style.css` | The full designer |
+| [The Atelier](https://guitarmusashi616.github.io/minhs-nails/atelier/) | Older adults | `atelier/`, `js/app.js`, `css/atelier.css` | Elegant, larger text, a curated collection |
+
 Design each fingernail with a realistic preview, pick a time, and book. Price and duration appear only at checkout. Minh adds new designs from photos in the [studio](https://guitarmusashi616.github.io/minhs-nails/studio.html).
 
 > The site is in test mode. Payments are simulated, and bookings are saved only in the visitor's own browser. Minh is not notified and visitors cannot see each other's bookings. See [Going live](#going-live).
@@ -21,7 +29,13 @@ GitHub Pages serves the `main` branch, so every push to `main` updates the site.
 
 ## Change prices and hours
 
-Edit [`js/config.js`](js/config.js): base price, lengths, finishes, deposit, opening hours, closed dates and notice period. The price and minutes for each built-in design are in `DESIGNS` in [`js/nails.js`](js/nails.js). **All current prices, times and hours are placeholders.**
+Edit [`js/config.js`](js/config.js): base price, lengths, finishes, deposit, opening hours, closed dates and notice period. The price and minutes for each built-in design are in `DESIGNS` in [`js/nails.js`](js/nails.js). `kidsBase` is the kids price. **All current prices, times and hours are placeholders.**
+
+## Change the policies
+
+The wording is in [`js/policies.js`](js/policies.js) and appears on every site and at checkout. The numbers come from `js/config.js`: `depositRate`, `noticeHours`, `bookAheadDays`, `cancelHours` and `lateMinutes`. **The policies are a starting draft for Minh to approve.** Set `contact` to the phone or email customers should use to cancel; until then the policies do not say how.
+
+The starting sets for Kids and The Atelier are in [`js/collections.js`](js/collections.js). Photos published from the studio appear on The Original and The Atelier.
 
 ## Add designs from photos
 
@@ -57,4 +71,4 @@ GitHub Pages only serves files, so real bookings and payments need a small serve
 | Stripe | Show the Payment Element, then confirm the payment | Create a PaymentIntent |
 | Square | Attach the Web Payments card form, then tokenize | Create the payment from the token |
 
-Keep secret keys on the server. Calculate the deposit there too, and confirm the booking only after the server has verified the payment, because anything sent by the browser can be changed. Then remove the test-mode wording in `index.html` and `js/app.js`.
+Keep secret keys on the server. Calculate the deposit there too, and confirm the booking only after the server has verified the payment, because anything sent by the browser can be changed. Then remove the test-mode wording in the four `index.html` pages and `js/checkout.js`.

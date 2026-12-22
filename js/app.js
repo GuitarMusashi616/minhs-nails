@@ -1,13 +1,19 @@
+// The designer and booking flow behind the Original and Atelier sites. <body data-site> picks the setup.
 import { config } from './config.js';
-import { DESIGNS, designInfo, esc, FINGERS, handSvg, nailSvg, photoSwatches, POLISHES, SHAPES, SKINS } from './nails.js';
-import { duration, estimate, money } from './pricing.js';
-import { clock, dateKey, longDate, openSlots, parseDate } from './schedule.js';
+import { contrast, DESIGNS, designInfo, esc, FINGERS, handSvg, nailSvg, photoSwatches, POLISHES, SHAPES, SKINS } from './nails.js';
+import { estimate } from './pricing.js';
+import { clock, dateKey, longDate, openSlots } from './schedule.js';
 import { loadCatalog, nailsFor } from './catalog.js';
+import { checkForm, doneHtml, downloadCalendar, orderHtml, payLabel, placeBooking } from './checkout.js';
+import { sites } from './collections.js';
+import { mountPolicies } from './policies.js';
 import * as bookings from './services/bookings.js';
 import { payments } from './services/payments.js';
+import { $, btn, paint } from './ui.js';
 
-const $ = (id) => document.getElementById(id);
-const SAVED = 'nbm.design';
+const siteName = document.body.dataset.site;
+const site = sites[siteName];
+const SAVED = site.saved;
 const plain = () => ({ design: 'solid', a: '#F4C6CF', b: '#FFFFFF', finish: 'gloss' });
 
 let catalog = [];
@@ -23,14 +29,6 @@ let date = null;
 let start = null;
 let working = false;
 
-// Redraws an area without losing keyboard focus.
-function paint(el, html) {
-  const key = el.contains(document.activeElement) ? document.activeElement.dataset.k : null;
-  el.innerHTML = html;
-  if (key) el.querySelector(`[data-k="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
-}
-const btn = (cls, act, value, on, label, extra = '') =>
-  `<button type="button" class="${cls}" data-act="${act}" data-v="${esc(value)}" data-k="${act}:${esc(value)}" aria-pressed="${Boolean(on)}" ${extra}>${label}</button>`;
 const setDesign = (set) => ({ ...design, shape: set.shape, length: set.length, nails: nailsFor(set) });
 
 function drawHero() {
@@ -83,15 +81,13 @@ function drawDesigner() {
     <fieldset class="group"><legend>Shape</legend><div class="opts">${Object.entries(SHAPES).map(([k, n]) => btn('chip', 'shape', k, design.shape === k, n)).join('')}</div></fieldset>
     <fieldset class="group"><legend>Length</legend><div class="opts">${Object.entries(config.lengths).map(([k, l]) => btn('chip', 'length', k, design.length === k, `${l.name}`)).join('')}</div></fieldset>
     ${photoSwatches.size ? `<fieldset class="group"><legend>From Minh’s photos</legend><div class="tiles">${[...photoSwatches.keys()].map(tile).join('')}</div></fieldset>` : ''}
-    <fieldset class="group"><legend>Design <small>for ${selectionName()}</small></legend><div class="tiles">${Object.keys(DESIGNS).map(tile).join('')}</div></fieldset>
+    <fieldset class="group"><legend>Design <small>for ${selectionName()}</small></legend><div class="tiles">${(site.designs || Object.keys(DESIGNS)).map(tile).join('')}</div></fieldset>
     ${photo ? colors('tint', 'Recolor this design') : colors('a', 'Base color') + (DESIGNS[first.design]?.two ? colors('b', 'Art color') : '')}
     <fieldset class="group"><legend>Finish</legend><div class="opts">${Object.entries(config.finishes).map(([k, f]) => btn('chip', 'finish', k, first.finish === k, `${f.name}`)).join('')}${btn('chip', 'gem', 'gem', first.gem, config.gem.name)}</div></fieldset>
     <div class="two"><fieldset class="group"><legend>Preview skin tone</legend><div class="opts">${SKINS.map(([n, c], i) => btn('skin', 'skin', i, design.skin === i, '', `style="background:${c}" aria-label="${n}" title="${n}"`)).join('')}</div></fieldset>
     <fieldset class="group"><legend>Wearing a set now?</legend><label class="check"><input type="checkbox" data-act="removal" data-k="removal" ${design.removal ? 'checked' : ''}> Yes, remove it first</label></fieldset></div>
     <div><button type="button" class="link" data-act="reset">Start over</button></div>`);
 }
-
-const contrast = (c) => (parseInt(c.slice(1, 3), 16) + parseInt(c.slice(3, 5), 16) + parseInt(c.slice(5, 7), 16) > 600 ? '#B80F33' : '#FFFFFF');
 
 function changed() {
   try { localStorage.setItem(SAVED, JSON.stringify(design)); } catch { /* storage is optional */ }
@@ -126,14 +122,8 @@ function drawBooking() {
 
 // Checkout is the only place customers see price and duration.
 function drawCheckout() {
-  const e = estimate(design);
-  $('order').innerHTML = `<div class="order-hands">${[0, 1].map((h) => handSvg(design, h, new Set(), { box: [-45, 60, 415, 400], still: true })).join('')}</div>
-    <div class="order-when"><h3>${longDate(date)}</h3><p>${clock(start)} to ${clock(start + e.minutes)}, about ${duration(e.minutes)}</p></div>
-    <table>${e.lines.map((l) => `<tr><td>${esc(l.label)}</td><td>${money(l.price)}</td></tr>`).join('')}
-      <tr class="total"><th scope="row">Estimated total</th><td>${money(e.price)}</td></tr>
-      <tr><td>Deposit due now</td><td>${money(e.deposit)}</td></tr><tr><td>Due at your appointment</td><td>${money(e.price - e.deposit)}</td></tr></table>
-    <p class="hint">Minh confirms the final price at your appointment.</p>`;
-  $('submit').textContent = `Pay ${money(e.deposit)} test deposit and book`;
+  $('order').innerHTML = orderHtml(design, date, start, `<div class="order-hands">${[0, 1].map((h) => handSvg(design, h, new Set(), { box: [-45, 60, 415, 400], still: true })).join('')}</div>`);
+  $('submit').textContent = payLabel(design);
 }
 
 function route() {
@@ -207,44 +197,25 @@ document.addEventListener('change', (e) => {
 });
 
 let lastBooking;
-function downloadCalendar(b) {
-  const at = (min) => { const d = parseDate(b.date); d.setMinutes(min); const p = (n) => String(n).padStart(2, '0'); return `${dateKey(d).replaceAll('-', '')}T${p(d.getHours())}${p(d.getMinutes())}00`; };
-  const text = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Nails by Minh//EN', 'BEGIN:VEVENT', `UID:${b.id}`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART:${at(b.start)}`, `DTEND:${at(b.start + b.minutes)}`, 'SUMMARY:Nails by Minh (test booking)', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([text], { type: 'text/calendar' })), download: 'nails-by-minh.ics' });
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-}
-
 $('form').addEventListener('submit', async (e) => {
   e.preventDefault();
   if (working) return;
-  const form = e.target, error = $('formError');
-  error.textContent = '';
-  const fields = [...form.elements].filter((f) => f.name && f.willValidate && f.type !== 'radio');
-  fields.forEach((f) => { f.value = f.value.trim(); f.setAttribute('aria-invalid', !f.checkValidity()); });
-  const bad = fields.find((f) => !f.checkValidity());
-  if (bad) { error.textContent = bad.name === 'email' && bad.value ? 'Check your email address.' : `Enter your ${bad.name}.`; bad.focus(); return; }
+  const error = $('formError');
+  error.textContent = checkForm(e.target);
+  if (error.textContent) return;
 
   working = true;
   $('submit').disabled = true;
   $('submit').textContent = 'Processing the deposit…';
-  const { minutes, price, deposit } = estimate(design);
-  let held;
   try {
-    held = await bookings.hold({ date, start, minutes, price, deposit, design: structuredClone(design), customer: Object.fromEntries(['name', 'email', 'phone', 'notes'].map((k) => [k, form.elements[k].value])) });
-    const result = await payments.pay({ amountCents: Math.round(deposit * 100), currency: 'usd', bookingId: held.id, email: held.customer.email });
-    if (!result.ok) throw new Error(result.message);
-    lastBooking = await bookings.confirm(held.id, result.reference);
-    $('done').innerHTML = `<h2>Test booking saved</h2><p><b>${longDate(date)}, ${clock(start)} to ${clock(start + minutes)}</b><br>${esc(held.customer.name)}, estimated total ${money(price)}. Deposit reference ${esc(result.reference)}.</p>
-      <div class="minis">${design.nails.map((n) => nailSvg(n, design.shape, design.length, 0)).join('')}</div><p>No card was charged and Minh has not been notified, because this site is still in test mode.</p>
-      <div class="row"><button type="button" class="btn" data-act="calfile">Add to calendar</button><button type="button" class="btn line" data-act="again">Make another booking</button></div>`;
+    lastBooking = await placeBooking({ form: e.target, site: siteName, date, start, design });
+    $('done').innerHTML = doneHtml(lastBooking);
     $('done').hidden = false;
     $('pay').hidden = true;
     window.scrollTo({ top: 0, behavior: 'instant' });
     $('done').focus({ preventScroll: true });
     date = start = null;
   } catch (err) {
-    if (held) await bookings.cancel(held.id);
     error.textContent = err.message;
   }
   working = false;
@@ -254,7 +225,10 @@ $('form').addEventListener('submit', async (e) => {
   if (start === null) { if ($('done').hidden) location.hash = 'book'; } else drawCheckout();
 });
 
-try { catalog = await loadCatalog(); } catch (err) { console.error(err); }
+mountPolicies();
+let published = [];
+try { published = await loadCatalog(); } catch (err) { console.error(err); }
+catalog = site.sets(published);
 try {
   const saved = JSON.parse(localStorage.getItem(SAVED));
   if (saved?.nails?.length === 10 && SHAPES[saved.shape] && config.lengths[saved.length]) {

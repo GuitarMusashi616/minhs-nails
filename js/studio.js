@@ -179,7 +179,7 @@ $('list').addEventListener('click', async (e) => {
   e.target.disabled = true;
   $('status').textContent = 'Removing…';
   try {
-    await commitCatalog({ ...config.github, token, message: `Remove design: ${d.name}`, remove: [d.photo, ...(d.swatches || [])].filter(Boolean), change: (c) => ({ ...c, designs: c.designs.filter((x) => x.id !== id) }) });
+    await commitCatalog({ ...config.github, token, message: `Remove design: ${d.name}`, remove: d.files, change: (c) => ({ ...c, designs: c.designs.filter((x) => x.id !== id) }) });
     e.target.closest('.item').remove();
     $('status').textContent = `Removed ${d.name}. The website updates in a couple of minutes.`;
   } catch (err) { e.target.disabled = false; $('status').textContent = err.message; }
@@ -205,7 +205,7 @@ $('publish').addEventListener('submit', async (e) => {
 
 async function drawBookings() {
   const list = (await bookings.listBookings()).sort((a, b) => a.date.localeCompare(b.date) || a.start - b.start);
-  $('bookings').innerHTML = list.map((b) => `<div class="item"><div style="flex:1"><b>${esc(b.customer.name)}</b><small>${longDate(b.date)}, ${clock(b.start)} to ${clock(b.start + b.minutes)}. Estimate ${money(b.price)}.</small><small>${esc(b.customer.phone)}, ${esc(b.customer.email)}${b.customer.notes ? `. ${esc(b.customer.notes)}` : ''}</small></div><div class="row" style="gap:4px;align-items:flex-end">${b.design.nails.map((n) => nailSvg(n, b.design.shape, 'short').replace('class="nail"', 'class="nail" width="22"')).join('')}</div><button type="button" class="link" data-cancel="${esc(b.id)}">Delete</button></div>`).join('') || '<p class="hint">No test bookings yet.</p>';
+  $('bookings').innerHTML = list.map((b) => `<div class="item"><div style="flex:1"><b>${esc(b.customer.name)}${b.customer.child ? ` for ${esc(b.customer.child)}` : ''}</b><small>${longDate(b.date)}, ${clock(b.start)} to ${clock(b.start + b.minutes)}. Estimate ${money(b.price)}.</small><small>${esc(b.customer.phone)}, ${esc(b.customer.email)}${b.customer.notes ? `. ${esc(b.customer.notes)}` : ''}</small></div><div class="row" style="gap:4px;align-items:flex-end">${b.design.nails.map((n) => nailSvg(n, b.design.shape, 'short').replace('class="nail"', 'class="nail" width="22"')).join('')}</div><button type="button" class="link" data-cancel="${esc(b.id)}">Delete</button></div>`).join('') || '<p class="hint">No test bookings yet.</p>';
 }
 $('bookings').addEventListener('click', async (e) => { const id = e.target.dataset?.cancel; if (id && confirm('Delete this test booking?')) { await bookings.cancel(id); drawBookings(); } });
 

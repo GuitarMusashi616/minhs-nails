@@ -8,7 +8,8 @@ export const duration = (min) => {
 };
 
 export function estimate(design) {
-  const { base, lengths, finishes, gem, removal } = config;
+  const { lengths, finishes, gem, removal } = config;
+  const base = design.service === 'kids' ? config.kidsBase : config.base;
   const len = lengths[design.length];
   const lines = [{ label: `${base.name}, ${len.name.toLowerCase()} ${SHAPES[design.shape].toLowerCase()}`, price: base.price + len.price, minutes: base.minutes + len.minutes }];
   const groups = new Map();

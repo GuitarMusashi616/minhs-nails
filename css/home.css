@@ -1,0 +1,26 @@
+/* Directory: three doors, each already dressed as the site behind it. */
+.intro{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 28px;padding:22px 32px}
+.intro h1{font-size:clamp(2rem,3.4vw,2.9rem)}.intro p{font-size:1.15rem}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);min-height:min(720px,calc(100svh - 130px))}
+.door{display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;overflow:hidden;min-width:0}
+.door-copy{display:grid;gap:14px;justify-items:start;padding:40px 32px 24px;font-size:1.12rem}
+.door strong{font-size:clamp(2.3rem,3.9vw,3.7rem);line-height:1;font-weight:500}
+.door-copy>span{max-width:30ch}
+.enter{padding:11px 22px;font-weight:600;margin-top:4px}
+.door-art{display:block;transition:transform .35s}.door:hover .door-art{transform:translateY(-10px)}
+.door:focus-visible{outline-offset:-8px;outline-width:4px}
+.door .hand{width:min(100%,400px);margin:0 auto -90px}
+
+.door.kids{background:#FFDD3C;color:#35185A}.kids strong{font-family:Grandstander,sans-serif;font-weight:800}.kids .enter{background:#35185A;color:#fff;border-radius:99px}
+.friends{display:flex;align-items:flex-end;justify-content:center;gap:6px;padding:0 16px}.friend{flex:1;min-width:0;max-width:92px;height:auto}
+.door.original{background:var(--peony)}.original strong{font-family:var(--display);letter-spacing:-.02em}.original .enter{background:var(--cherry);color:#fff;border-radius:99px}
+.door.atelier{background:#12383C;color:#fff}.atelier strong{font-family:Marcellus,serif;font-weight:400}.atelier .enter{border:1px solid #fff}
+.door.atelier:focus-visible{outline-color:#fff}
+
+@media(max-width:860px){
+  .intro{padding:20px 18px}
+  .doors{grid-template-columns:1fr;min-height:0}
+  .door{display:grid;grid-template-columns:1.15fr 1fr;align-items:end;min-height:236px}
+  .door-copy{padding:26px 0 26px 18px;align-self:center;font-size:1rem;gap:10px}.door strong{font-size:2.1rem}
+  .door .hand{width:100%;margin:0 0 -50px}.friends{gap:2px;padding:0 10px 0 4px}
+}

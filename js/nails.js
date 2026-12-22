@@ -5,6 +5,9 @@ import { PAD, renderNail } from './render.js';
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const hex = (c, fallback) => (/^#[0-9a-f]{6}$/i.test(c || '') ? c : fallback);
 
+// A second color that shows up on the first.
+export const contrast = (c) => (parseInt(c.slice(1, 3), 16) + parseInt(c.slice(3, 5), 16) + parseInt(c.slice(5, 7), 16) > 600 ? '#B80F33' : '#FFFFFF');
+
 export const SHAPES = { round: 'Round', square: 'Square', almond: 'Almond', coffin: 'Coffin', stiletto: 'Stiletto' };
 export const LENGTH_UNITS = { short: 122, medium: 150, long: 185, xl: 220 };
 

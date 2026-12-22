@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { openSlots, clock } from '../js/schedule.js';
 import { estimate } from '../js/pricing.js';
 import { config } from '../js/config.js';
+import { policies } from '../js/policies.js';
+import { atelierSets, kidsDesigns, kidsSets, sites } from '../js/collections.js';
+import { DESIGNS, SHAPES } from '../js/nails.js';
 
 const cfg = { ...config, hours: { 0: null, 1: null, 2: ['10:00', '18:00'], 3: null, 4: null, 5: null, 6: null }, closedDates: ['2027-01-12'], slotEvery: 30, noticeHours: 24, bookAheadDays: 60 };
 const now = new Date(2027, 0, 1, 12);
@@ -32,3 +35,19 @@ test('estimate adds length, art, finish, gems and removal', () => {
   assert.equal(full.minutes, 180); // 170 rounded up to a quarter hour
 });
 test('clock', () => { assert.equal(clock(720), '12:00 pm'); assert.equal(clock(570), '9:30 am'); });
+test('kids sets use the kids base price', () => {
+  const kids = estimate({ service: 'kids', shape: 'round', length: 'short', nails: nails() });
+  assert.deepEqual([kids.price, kids.minutes], [config.kidsBase.price, config.kidsBase.minutes]);
+});
+test('policies follow the booking rules', () => {
+  const text = JSON.stringify(policies({ ...config, depositRate: 0.3, noticeHours: 48, policies: { cancelHours: 36, lateMinutes: 10 }, contact: 'minh@example.com' }));
+  for (const part of ['30% deposit', 'at least 48 hours', '36 hours', '10 minutes', 'minh@example.com']) assert.ok(text.includes(part), part);
+});
+test('site collections only use designs, shapes and lengths that exist', () => {
+  for (const s of [...atelierSets, ...kidsSets]) {
+    assert.equal(s.nails.length, 5, s.name);
+    assert.ok(SHAPES[s.shape] && config.lengths[s.length], s.name);
+    for (const n of s.nails) assert.ok(DESIGNS[n.design] && config.finishes[n.finish] && /^#[0-9A-F]{6}$/i.test(n.a + '') && /^#[0-9A-F]{6}$/i.test(n.b), s.name);
+  }
+  for (const d of [...kidsDesigns, ...sites.atelier.designs]) assert.ok(DESIGNS[d], d);
+});
